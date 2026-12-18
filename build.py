@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""모닝 리포트 생성기. 날씨·뉴스·말씀을 모아 귀로 듣기 좋은 글로 바꿔 site/today.json 을 만든다.
+"""모닝 리포트 생성기. 날씨·뉴스·말씀을 모아 귀로 듣기 좋은 글로 바꿔 docs/today.json 을 만든다.
 외부 라이브러리 없이 돌아간다. 뉴스 문장은 기사 첫 문장을 그대로 쓰고 지어내지 않는다."""
 import concurrent.futures as cf, datetime as dt, email.utils, html, json, pathlib, re, sys
 import urllib.parse, urllib.request
@@ -275,9 +275,9 @@ def main():
     }
     out = dict(date=today, made=NOW.strftime('%H:%M'), **parts, links={k: [dict(title=i['title'], src=i['src'], link=i['link']) for i in got[s]]
                for k, s in (('아이비리그', 'ivy'), ('AI', 'ai'), ('국내 기독교', 'church'), ('해외 기독교', 'world'))})
-    (ROOT / 'site').mkdir(exist_ok=True)
-    (ROOT / 'site/today.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
-    (ROOT / 'site/today.txt').write_text('\n\n'.join(parts.values()) + '\n', 'utf-8')
+    (ROOT / 'docs').mkdir(exist_ok=True)
+    (ROOT / 'docs/today.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
+    (ROOT / 'docs/today.txt').write_text('\n\n'.join(parts.values()) + '\n', 'utf-8')
     hist += [dict(date=today, tok=sorted(i['tok'])) for g in got.values() for i in g]
     hp.write_text(json.dumps(hist, ensure_ascii=False), 'utf-8')
     print('\n\n'.join(parts.values())); print('\n글자 수', sum(map(len, parts.values())))
