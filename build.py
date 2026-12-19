@@ -60,7 +60,7 @@ def first_sentence(desc):
     if not m:
         return None
     s = m.group(1)
-    if re.match(r'^(이날|이번|이에|이어|그는|그러나|하지만|또|한편|이 )', s) or re.search(r'사진|제공\s|방영|기고|필자|저는|나는|우리는|검색에서|구독|기사를 더|무단|관련업계|업계에 따르면', s):
+    if re.match(r'^(이날|이번|이에|이어|그는|그러나|하지만|또|한편|이 )', s) or re.search(r'사진|제공\s|방영|기고|필자|저는|나는|우리는|검색에서|글자크기|글자 크기|본문|저작권|로그인|앱에서|구독|기사를 더|무단|관련업계|업계에 따르면', s):
         return None
     return s if not re.search(r'[一-龥]', s) else None
 
