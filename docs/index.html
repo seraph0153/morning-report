@@ -69,8 +69,10 @@ fetch('today.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d;
    for(const i of L){if(!/^https?:/.test(i.link))continue;const a=document.createElement('a');a.href=i.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='기사 보기: '+i.title;v.append(a)}s.append(v)}
   box.append(s)}
 }).catch(()=>{$('#msg').textContent='리포트를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});
-const stop=()=>{on=false;speechSynthesis.cancel();$('#play').textContent='지금 듣기'};
-$('#play').onclick=()=>{if(on)return stop();if(!data)return;on=true;$('#play').textContent='그만 듣기';
- const ks=KEYS.filter(k=>!off.has(k));ks.forEach((k,i)=>{const u=new SpeechSynthesisUtterance(data[k]);u.lang='ko-KR';if(i==ks.length-1)u.onend=stop;speechSynthesis.speak(u)});if(!ks.length)stop()};
+let pl=new Audio(),q=[];
+const stop=()=>{on=false;q=[];pl.pause();$('#play').textContent='지금 듣기'};
+const next=()=>{const k=q.shift();if(!k)return stop();pl.src=data.audio[k];pl.play().catch(stop)};
+pl.onended=next;pl.onerror=stop;
+$('#play').onclick=()=>{if(on)return stop();if(!data||!data.audio)return;q=KEYS.filter(k=>!off.has(k));if(!q.length)return;on=true;$('#play').textContent='그만 듣기';next()};
 </script>
 </body></html>
