@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>모닝 리포트</title>
+<meta name="apple-mobile-web-app-title" content="모닝 리포트">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#16243d">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#16243d;--mut:#5b6880;--line:#dde3ec;--acc:#d9541e;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#17223a;--ink:#eef2f9;--mut:#9aa8c2;--line:#2a3855;--acc:#ff8a4f;--on:#16243d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:linear-gradient(#16243d 0,#3a4468 45%,#c8694b 85%,#f2a65e);color:#fff;padding:calc(env(safe-area-inset-top) + 44px) 20px 36px}
+main,header>div{max-width:640px;margin:0 auto}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+header p{margin:0;font-size:17px}
+main{padding:20px 16px 60px}
+h2{font-size:22px;margin:36px 0 12px;letter-spacing:-.01em}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:600 18px/1.3 inherit;font-family:inherit;text-align:center;text-decoration:none;background:var(--acc);color:var(--on);cursor:pointer}
+.btn.sub{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);margin-top:10px}
+.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 56px;margin-bottom:10px;position:relative}
+ol>li:before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;display:grid;place-items:center}
+li b{font-weight:700}
+.note{color:var(--mut);font-size:15px;margin:8px 0 0}
+section.r{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+section.r label{display:flex;justify-content:space-between;align-items:center;font-weight:700;min-height:32px}
+section.r p{margin:6px 0 0}
+section.r.off p,section.r.off .src{display:none}
+.src{margin-top:8px;font-size:14px}.src a{color:var(--mut);display:block;padding:4px 0}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
+#msg{color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div><h1>모닝 리포트</h1><p id="date">아침마다 목소리로 깨워 드려요</p></div></header>
+<main>
+<h2 style="margin-top:8px">아이폰에 설치하기</h2>
+<ol>
+<li><b>단축어 받기</b><br>아래 단추를 누르고 <b>다운로드</b>를 고른 뒤, 받은 파일을 열어 <b>단축어 추가</b>를 누르세요.
+<p style="margin:12px 0 0"><a class="btn" id="get" href="morning-report.shortcut" download="모닝 리포트.shortcut">단축어 받기</a></p></li>
+<li><b>아침 8시 스위치 켜기</b><br>단축어 앱에서 왼쪽 위 <b>‹</b>를 눌러 <b>보관함</b>으로 간 뒤 <b>자동화</b>를 누르고, <b>매일 오전 8:00에 · 모닝 리포트</b> 옆 스위치를 켜세요. 시간을 바꾸려면 그 줄을 누르고 맨 위 <b>오전 8:00</b>을 누르세요.</li>
+<li><b>한 번 들어 보기</b><br>단축어 앱에서 <b>모닝 리포트</b>를 한 번 누르세요. 인터넷 연결을 물으면 <b>허용</b>을 누르세요. 이때 허용해 두어야 아침에 혼자 끝까지 읽습니다.</li>
+</ol>
+<p class="note">자동화 목록에 모닝 리포트가 안 보이면 아이폰 iOS가 27보다 낮은 것입니다. 그때는 자동화 → + → 특정 시간 → 오전 8:00, 매일, 즉시 실행으로 만들고 모닝 리포트를 고르세요.</p>
+<p class="note">꼭 일어나야 하는 날에는 기본 시계 알람도 함께 맞춰 두세요. 아이폰이 꺼져 있거나 인터넷이 끊기면 리포트를 읽지 못합니다.</p>
+
+<h2>오늘의 리포트</h2>
+<button class="btn" id="play">지금 듣기</button>
+<p class="note">체크를 끄면 이 화면에서 들을 때 그 내용은 빠집니다. 아침에 듣는 내용은 단축어 안의 목록에서 줄을 지우면 빠집니다.</p>
+<div id="list" style="margin-top:14px"><p id="msg">불러오는 중이에요…</p></div>
+</main>
+<script>
+const KEYS=['인사','날씨','아이비리그','AI','국내 기독교','해외 기독교','말씀','마무리'],$=q=>document.querySelector(q);
+let data,off=new Set(JSON.parse(localStorage.getItem('off')||'[]')),on=false;
+fetch('today.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d;
+ const [y,m,a]=d.date.split('-');$('#date').textContent=`${+m}월 ${+a}일 리포트 · ${d.made}에 만들었어요`;
+ const box=$('#list');box.textContent='';
+ for(const k of KEYS){const s=document.createElement('section');s.className='r'+(off.has(k)?' off':'');
+  const l=document.createElement('label'),c=document.createElement('input');l.append(k);c.type='checkbox';c.checked=!off.has(k);l.append(c);
+  c.onchange=()=>{c.checked?off.delete(k):off.add(k);s.classList.toggle('off',!c.checked);localStorage.setItem('off',JSON.stringify([...off]))};
+  const p=document.createElement('p');p.textContent=d[k];s.append(l,p);
+  const L=(d.links||{})[k];if(L&&L.length){const v=document.createElement('div');v.className='src';
+   for(const i of L){if(!/^https?:/.test(i.link))continue;const a=document.createElement('a');a.href=i.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='기사 보기: '+i.title;v.append(a)}s.append(v)}
+  box.append(s)}
+}).catch(()=>{$('#msg').textContent='리포트를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});
+let pl=new Audio(),q=[];
+const stop=()=>{on=false;q=[];pl.pause();$('#play').textContent='지금 듣기'};
+const next=()=>{const k=q.shift();if(!k)return stop();pl.src=data.audio[k];pl.play().catch(stop)};
+pl.onended=next;pl.onerror=stop;
+$('#play').onclick=()=>{if(on)return stop();if(!data||!data.audio)return;q=KEYS.filter(k=>!off.has(k));if(!q.length)return;on=true;$('#play').textContent='그만 듣기';next()};
+</script>
+</body></html>
